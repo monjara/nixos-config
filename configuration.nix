@@ -53,7 +53,7 @@
       noto-fonts
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
-      noto-fonts-emoji
+      noto-fonts-color-emoji
 
       ipaexfont
       source-han-sans
@@ -108,14 +108,14 @@
   programs.firefox.enable = true;
   programs.zsh.enable = true;
 
+  users.defaultUserShell = pkgs.zsh;
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.ya = {
     isNormalUser = true;
     description = "ya";
     extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [
-      zsh
-    ];
+    shell = pkgs.zsh;
   };
 
 
@@ -123,7 +123,7 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
   #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #  wget
+    wget
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
