@@ -43,6 +43,15 @@
     LC_TELEPHONE = "ja_JP.UTF-8";
     LC_TIME = "ja_JP.UTF-8";
   };
+
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+    fcitx5.addons = with pkgs; [
+      fcitx5-mozc
+      fcitx5-gtk
+    ];
+  };
   
   fonts = {
     # fontconfig を有効化（GUI/CLI問わずフォント解決に必要）
@@ -73,13 +82,14 @@
   services.xserver.enable = true;
 
   # Enable the GNOME Desktop Environment.
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
+  services.displayManager.gdm.enable = true;
+  services.desktopManager.gnome.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "jp";
     variant = "";
+    options = "ctrl:nocaps";
   };
 
   # Enable CUPS to print documents.
@@ -124,6 +134,7 @@
   environment.systemPackages = with pkgs; [
   #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
+    wev
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -138,6 +149,22 @@
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
+
+  services.keyd = {
+    enable = true;
+    keyboards.default = {
+      ids = [ "*" ];
+      settings = {
+        main = {
+          # ↓ libinputで見えたキー名に合わせてどちらか使う
+          # eisu = "leftcontrol";
+          capslock = "leftcontrol";
+        };
+      };
+    };
+  };
+
+  console.useXkbConfig = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

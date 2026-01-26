@@ -1,12 +1,14 @@
 { pkgs, ... }:
 {
-  home.stateVersion = "25.05";
+  home.stateVersion = "26.05";
 
   programs.git = {
     enable = true;
-    userName = "monjara";
-    userEmail = "yaginumtt@gmail.com";
-    extraConfig = {
+    settings = {
+      user = {
+        name = "monjara";
+        email = "yaginumtt@gmail.com";
+      };
       init.defaultBranch = "main";
       core.editor = "nvim";
     };
@@ -27,8 +29,13 @@
     };
   };
 
+  fonts.fontconfig.enable = true;
+
+  xdg.enable = true;
+
   home.packages = with pkgs; [
     git
     ripgrep
   ];
 }
+
