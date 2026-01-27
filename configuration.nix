@@ -52,10 +52,11 @@
       fcitx5-gtk
     ];
   };
-  
+
   fonts = {
     # fontconfig を有効化（GUI/CLI問わずフォント解決に必要）
     fontconfig.enable = true;
+
 
     # 追加で入れるフォント
     packages = with pkgs; [
@@ -139,6 +140,8 @@
     wev
     unzip
     gnumake
+    nerd-fonts.zed-mono
+    nerd-fonts.jetbrains-mono
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

@@ -25,6 +25,7 @@
       gcc
       gnumake
       pkg-config
+      lua-language-server
     ];
   };
 
@@ -36,13 +37,36 @@
     };
   };
 
-  fonts.fontconfig.enable = true;
+  programs.alacritty = {
+    enable = true;
+
+    settings = {
+      window = {
+        decorations = "full";
+        startup_mode = "Windowed";
+        dynamic_title = true;
+      };
+
+      env = {
+        TERM = "xterm-256color";
+      };
+
+      font = {
+        size = 16.0;
+        normal = { family = "JetBrainsMono Nerd Font"; style = "Regular"; };
+        bold   = { family = "JetBrainsMono Nerd Font"; style = "Bold"; };
+        italic = { family = "JetBrainsMono Nerd Font"; style = "Italic"; };
+      };
+    };
+  };
 
   xdg.enable = true;
 
   home.packages = with pkgs; [
     git
     ripgrep
+    tig
+    tmux
   ];
 }
 
