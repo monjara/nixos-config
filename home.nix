@@ -19,6 +19,13 @@
     defaultEditor = true;
     vimAlias = true;
     viAlias = true;
+
+    extraPackages = with pkgs; [
+      lua5_1
+      gcc
+      gnumake
+      pkg-config
+    ];
   };
 
   programs.zsh = {
