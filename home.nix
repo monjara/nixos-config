@@ -175,6 +175,8 @@
     rustc
     rust-analyzer
     nodejs_22
+    nodePackages.pnpm
+    tailwindcss-language-server
   ];
 }
 
