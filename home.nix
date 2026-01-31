@@ -67,6 +67,9 @@
     ripgrep
     tig
     tmux
+    cargo
+    rustc
+    rust-analyzer
   ];
 }
 
