@@ -21,11 +21,12 @@
     viAlias = true;
 
     extraPackages = with pkgs; [
-      lua5_1
       gcc
       gnumake
-      pkg-config
       lua-language-server
+      lua5_1
+      pkg-config
+      tree-sitter
     ];
   };
 
@@ -64,9 +65,8 @@
       # Set up the prompt
       autoload -Uz promptinit
       promptinit
-      prompt adam1
 
-      setopt prompt_subst
+      PROMPT='%~ %# '
     '')
 
     (''
@@ -142,9 +142,10 @@
 
     settings = {
       window = {
-        decorations = "full";
+        decorations = "None";
         startup_mode = "Windowed";
         dynamic_title = true;
+        padding = {}
       };
 
       env = {
@@ -162,21 +163,23 @@
 
   xdg.enable = true;
   home.packages = with pkgs; [
+    cargo
     firefox
-    wl-clipboard
-    xclip
-    git
-    gh
     fzf
+    gh
+    git
+    luarocks
+    nodePackages.pnpm
+    nodejs_22
+    python3
     ripgrep
+    rust-analyzer
+    rustc
+    tailwindcss-language-server
     tig
     tmux
-    cargo
-    rustc
-    rust-analyzer
-    nodejs_22
-    nodePackages.pnpm
-    tailwindcss-language-server
+    wl-clipboard
+    xclip
   ];
 }
 
