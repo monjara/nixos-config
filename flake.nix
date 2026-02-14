@@ -15,7 +15,7 @@
     system = "x86_64-linux"; # ARMなら aarch64-linux
   in
   {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+    nixosConfigurations.nixos = nixpkgs.lib.nixosSysmem {
       inherit system;
       modules = [
         ./configuration.nix

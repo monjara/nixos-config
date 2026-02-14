@@ -52,6 +52,11 @@
       gl = "git log";
       gs = "git status";
       vf = "nvim $(fzf)";
+
+      work = "cd ~/Develop/work";
+      dotfiles = "cd ~/dotfiles";
+      nixos-config = "cd ~/nixos-config";
+      todo = "nvim ~/Documents/todo.md";
     };
 
     sessionVariables = {
@@ -145,7 +150,10 @@
         decorations = "None";
         startup_mode = "Windowed";
         dynamic_title = true;
-        padding = {}
+        padding = {
+            x = 20;
+            y = 20;
+        };
       };
 
       env = {
@@ -153,7 +161,7 @@
       };
 
       font = {
-        size = 16.0;
+        size = 14.0;
         normal = { family = "JetBrainsMono Nerd Font"; style = "Regular"; };
         bold   = { family = "JetBrainsMono Nerd Font"; style = "Bold"; };
         italic = { family = "JetBrainsMono Nerd Font"; style = "Italic"; };
@@ -162,9 +170,17 @@
   };
 
   xdg.enable = true;
+
+  nixpkgs.config.allowUnfreePredicate = pkg:
+    builtins.elem (lib.getName pkg) [
+      "slack"
+      "google-chrome"
+    ];
   home.packages = with pkgs; [
     cargo
     firefox
+    firefox-devedition
+    google-chrome
     fzf
     gh
     git
@@ -178,6 +194,7 @@
     tailwindcss-language-server
     tig
     tmux
+    slack
     wl-clipboard
     xclip
   ];
