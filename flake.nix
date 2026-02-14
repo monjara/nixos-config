@@ -61,8 +61,8 @@
               enableCompletion = true;
 
               history = {
-                size=1000;
-                save=1000;
+                size = 1000;
+                save = 1000;
                 ignoreAllDups = true;
                 share = true;
               };
