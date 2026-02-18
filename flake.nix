@@ -10,12 +10,12 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }:
+  outputs = { nixpkgs, home-manager, ... }:
   let
     system = "x86_64-linux"; # ARMなら aarch64-linux
   in
   {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSysmem {
+    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       inherit system;
       modules = [
         ./configuration.nix

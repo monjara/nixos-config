@@ -19,14 +19,11 @@
     defaultEditor = true;
     vimAlias = true;
     viAlias = true;
-
+    plugins = [
+      pkgs.vimPlugins.nvim-treesitter
+    ];
     extraPackages = with pkgs; [
-      gcc
-      gnumake
-      lua-language-server
-      lua5_1
-      pkg-config
-      tree-sitter
+      nodejs_22
     ];
   };
 
@@ -45,6 +42,10 @@
       nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
       nix-test = "sudo nixos-rebuild test   --flake /etc/nixos#nixos";
       nix-clean = "nix-store --gc";
+      # _nis = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
+      # _nit = "sudo nixos-rebuild test   --flake /etc/nixos#nixos";
+      # _nix = "nix-store --gc";
+      nix-template = "nix flake show templates";
 
       ga = "git add";
       gc = "git commit";
@@ -52,11 +53,16 @@
       gl = "git log";
       gs = "git status";
       vf = "nvim $(fzf)";
+      ls = "eza";
 
       work = "cd ~/Develop/work";
       dotfiles = "cd ~/dotfiles";
       nixos-config = "cd ~/nixos-config";
       todo = "nvim ~/Documents/todo.md";
+
+      # milyte
+      milyte = "cd ~/Develop/work/milyte/";
+      juspar = "cd ~/Develop/work/milyte/juspar/";
     };
 
     sessionVariables = {
@@ -71,10 +77,17 @@
       autoload -Uz promptinit
       promptinit
 
-      PROMPT='%~ %# '
+      function nix_shell_prompt() {
+        if [[ -n "$IN_NIX_SHELL" ]]; then
+          echo "[nix] "
+        fi
+      }
+
+      setopt PROMPT_SUBST
+      PROMPT='$(nix_shell_prompt) %C %# '
     '')
 
-    (''
+    ''
       setopt histignorealldups sharehistory
 
       # bindkey
@@ -118,7 +131,7 @@
 
       # fzf（後述の programs.fzf.enable を使うなら不要）
       [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-    '')
+    ''
     ];
   };
 
@@ -147,12 +160,12 @@
 
     settings = {
       window = {
-        decorations = "None";
+        decorations = "Full";
         startup_mode = "Windowed";
         dynamic_title = true;
         padding = {
-            x = 20;
-            y = 20;
+            x = 0;
+            y = 0;
         };
       };
 
@@ -169,32 +182,40 @@
     };
   };
 
+  programs.direnv = {
+    enable = true;
+    nix-direnv = {
+      enable = true;
+    };
+  };
+
   xdg.enable = true;
 
-  nixpkgs.config.allowUnfreePredicate = pkg:
-    builtins.elem (lib.getName pkg) [
-      "slack"
-      "google-chrome"
-    ];
   home.packages = with pkgs; [
-    cargo
+    awscli2
+    dbeaver-bin
+    eza
     firefox
     firefox-devedition
-    google-chrome
     fzf
+    gcc
     gh
     git
+    gnumake
+    google-chrome
+    lua-language-server
+    lua5_1
     luarocks
-    nodePackages.pnpm
-    nodejs_22
+    nixd
+    pkg-config
     python3
     ripgrep
-    rust-analyzer
-    rustc
-    tailwindcss-language-server
+    slack
     tig
     tmux
-    slack
+    tree-sitter
+    vscode
+    vscode-langservers-extracted
     wl-clipboard
     xclip
   ];
