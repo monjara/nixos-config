@@ -27,6 +27,53 @@
     ];
   };
 
+  programs.fish = {
+    enable = true;
+
+    shellAliases = {
+      nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
+      nix-test = "sudo nixos-rebuild test   --flake /etc/nixos#nixos";
+      nix-clean = "nix-store --gc";
+      # _nis = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
+      # _nit = "sudo nixos-rebuild test   --flake /etc/nixos#nixos";
+      # _nix = "nix-store --gc";
+      nix-template = "nix flake show templates";
+
+      ga = "git add";
+      gc = "git commit";
+      gp = "git push -u";
+      gl = "git log";
+      gs = "git status";
+      vf = "nvim $(fzf)";
+      ls = "eza";
+
+      work = "cd ~/Develop/work";
+      dotfiles = "cd ~/dotfiles";
+      nixos-config = "cd ~/nixos-config";
+      todo = "nvim ~/Documents/todo.md";
+
+      # milyte
+      milyte = "cd ~/Develop/work/milyte/";
+      juspar = "cd ~/Develop/work/milyte/juspar/";
+    };
+
+    interactiveShellInit = ''
+      function fish_right_prompt
+        if set -q IN_NIX_SHELL
+          set_color brmagenta
+          echo -n "dev"
+          set_color normal
+        end
+      end
+      function fish_clipboard_copy
+          command wl-copy
+      end
+
+      fish_vi_key_bindings
+      bind -M insert -m default jj 'commandline -f backward-delete-char'
+    '';
+  };
+
   programs.zsh = {
     enable = true;
     enableCompletion = true;
@@ -137,6 +184,7 @@
 
   programs.tmux = {
     enable = true;
+    shell = "${pkgs.fish}/bin/fish";
 
     extraConfig = ''
       set -g mouse on
@@ -179,6 +227,8 @@
         bold   = { family = "JetBrainsMono Nerd Font"; style = "Bold"; };
         italic = { family = "JetBrainsMono Nerd Font"; style = "Italic"; };
       };
+
+
     };
   };
 
