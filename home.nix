@@ -104,6 +104,37 @@
       function fish_user_key_bindings
           bind -M insert jj "if commandline -P; commandline -f cancel; else; set fish_bind_mode default; commandline -f backward-char force-repaint; end"
       end
+
+      set -g __fish_git_prompt_showdirtystate 1
+      set -g __fish_git_prompt_showstagedstate 1
+      set -g __fish_git_prompt_showuntrackedfiles 1
+      set -g __fish_git_prompt_showupstream 1
+      set -g __fish_git_prompt_showcolorhints 1
+      set -g __fish_git_prompt_show_informative_status 1
+      # staged
+      set -g __fish_git_prompt_char_stagedstate '●'
+      # unstaged
+      set -g __fish_git_prompt_char_dirtystate '✗'
+      # untracked
+      set -g __fish_git_prompt_char_untrackedfiles '…'
+      # clean
+      set -g __fish_git_prompt_char_cleanstate '✓'
+
+      set -g __fish_git_prompt_color_stagedstate green
+      set -g __fish_git_prompt_color_dirtystate red
+      set -g __fish_git_prompt_color_untrackedfiles magenta
+      set -g __fish_git_prompt_color_cleanstate brblack
+
+      function fish_prompt
+          set_color cyan
+          echo -n (prompt_pwd)
+
+          set_color yellow
+          echo -n (__fish_git_prompt " (%s)")
+
+          set_color normal
+          echo -n " ~> "
+      end
     '';
   };
 

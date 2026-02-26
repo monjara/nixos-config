@@ -123,7 +123,11 @@
   users.users.ya = {
     isNormalUser = true;
     description = "ya";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "docker"
+    ];
     shell = pkgs.fish;
   };
 
