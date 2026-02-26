@@ -2,6 +2,36 @@
 {
   home.stateVersion = "26.05";
 
+  home.packages = with pkgs; [
+    awscli2
+    dbeaver-bin
+    eza
+    firefox
+    firefox-devedition
+    fish-lsp
+    fzf
+    gcc
+    gh
+    git
+    gnumake
+    google-chrome
+    lua-language-server
+    lua5_1
+    luarocks
+    nixd
+    pkg-config
+    python3
+    ripgrep
+    slack
+    tig
+    tmux
+    tree-sitter
+    vscode
+    vscode-langservers-extracted
+    wl-clipboard
+    xclip
+  ];
+
   programs.git = {
     enable = true;
     settings = {
@@ -61,7 +91,7 @@
       function fish_right_prompt
         if set -q IN_NIX_SHELL
           set_color brmagenta
-          echo -n "dev"
+          echo -n "[dev]"
           set_color normal
         end
       end
@@ -70,7 +100,10 @@
       end
 
       fish_vi_key_bindings
-      bind -M insert -m default jj 'commandline -f backward-delete-char'
+
+      function fish_user_key_bindings
+          bind -M insert jj "if commandline -P; commandline -f cancel; else; set fish_bind_mode default; commandline -f backward-char force-repaint; end"
+      end
     '';
   };
 
@@ -241,33 +274,6 @@
 
   xdg.enable = true;
 
-  home.packages = with pkgs; [
-    awscli2
-    dbeaver-bin
-    eza
-    firefox
-    firefox-devedition
-    fzf
-    gcc
-    gh
-    git
-    gnumake
-    google-chrome
-    lua-language-server
-    lua5_1
-    luarocks
-    nixd
-    pkg-config
-    python3
-    ripgrep
-    slack
-    tig
-    tmux
-    tree-sitter
-    vscode
-    vscode-langservers-extracted
-    wl-clipboard
-    xclip
-  ];
+  programs.home-manager.enable = true;
 }
 
