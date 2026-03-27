@@ -6,13 +6,10 @@
     awscli2
     dbeaver-bin
     eza
-    firefox-devedition
     fish-lsp
     fzf
-    gcc
     gh
     git
-    gnumake
     google-chrome
     lua-language-server
     lua5_1
@@ -28,8 +25,6 @@
     tree-sitter
     vscode
     vscode-langservers-extracted
-    wl-clipboard
-    xclip
   ];
 
   programs.git = {
@@ -61,9 +56,9 @@
     enable = true;
 
     shellAliases = {
-      nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#p14s";
-      nix-test = "sudo nixos-rebuild test   --flake /etc/nixos#p14s";
-      nix-clean = "nix-store --gc";
+      # nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#p14s";
+      # nix-test = "sudo nixos-rebuild test   --flake /etc/nixos#p14s";
+      # nix-clean = "nix-store --gc";
       # _nis = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
       # _nit = "sudo nixos-rebuild test   --flake /etc/nixos#nixos";
       # _nix = "nix-store --gc";
@@ -138,115 +133,6 @@
           echo -n " ~> "
       end
     '';
-  };
-
-  programs.zsh = {
-    enable = true;
-    enableCompletion = true;
-
-    history = {
-      size=1000;
-      save=1000;
-      ignoreAllDups = true;
-      share = true;
-    };
-
-    shellAliases = {
-      nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#p14s";
-      nix-test = "sudo nixos-rebuild test   --flake /etc/nixos#p14s";
-      nix-clean = "nix-store --gc";
-      # _nis = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
-      # _nit = "sudo nixos-rebuild test   --flake /etc/nixos#nixos";
-      # _nix = "nix-store --gc";
-      nix-template = "nix flake show templates";
-
-      ga = "git add";
-      gc = "git commit";
-      gp = "git push -u";
-      gl = "git log";
-      gs = "git status";
-      vf = "nvim $(fzf)";
-      ls = "eza";
-
-      work = "cd ~/Develop/work";
-      dotfiles = "cd ~/dotfiles";
-      nixos-config = "cd ~/nixos-config";
-      todo = "nvim ~/Documents/todo.md";
-      memo = "nvim ~/Documents/memo.txt";
-
-      # milyte
-      milyte = "cd ~/Develop/work/milyte/";
-      juspar = "cd ~/Develop/work/milyte/juspar/";
-    };
-
-    sessionVariables = {
-      LANG = "ja_JP.UTF-8";
-      TERM = "screen-256color";
-      EDITOR = "nvim";
-    };
-
-    initContent = lib.mkMerge [
-      (lib.mkBefore ''
-      # Set up the prompt
-      autoload -Uz promptinit
-      promptinit
-
-      function nix_shell_prompt() {
-        if [[ -n "$IN_NIX_SHELL" ]]; then
-          echo "[nix] "
-        fi
-      }
-
-      setopt PROMPT_SUBST
-      PROMPT='$(nix_shell_prompt) %C %# '
-    '')
-
-    ''
-      setopt histignorealldups sharehistory
-
-      # bindkey
-      autoload -Uz edit-command-line
-      zle -N edit-command-line
-
-      bindkey -v
-      bindkey -M viins 'jj' vi-cmd-mode
-      bindkey -M viins '^v' edit-command-line
-      bindkey -M vicmd '^v' edit-command-line
-      bindkey -M viins '^l' accept-line
-      bindkey -M vicmd '^l' accept-line
-
-      # Use modern completion system
-      autoload -Uz compinit
-      compinit
-
-      zstyle ':completion:*' auto-description 'specify: %d'
-      zstyle ':completion:*' completer _expand _complete _correct _approximate
-      zstyle ':completion:*' format 'Completing %d'
-      zstyle ':completion:*' group-name ""
-      zstyle ':completion:*' menu select=2
-      zstyle ':completion:*' list-colors ""
-      zstyle ':completion:*' list-prompt %SAt %p: Hit TAB for more, or the character to insert%s
-      zstyle ':completion:*' matcher-list "" 'm:{a-z}={A-Z}' 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=* l:|=*'
-      zstyle ':completion:*' menu select=long
-      zstyle ':completion:*' select-prompt %SScrolling active: current selection at %p%s
-      zstyle ':completion:*' use-compctl false
-      zstyle ':completion:*' verbose true
-
-      zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
-      zstyle ':completion:*:kill:*' command 'ps -u $USER -o pid,%cpu,tty,cputime,cmd'
-
-      GIT_PS1_SHOWDIRTYSTATE=true
-      GIT_PS1_SHOWUNTRACKEDFILES=true
-      GIT_PS1_SHOWSTASHSTATE=true
-      GIT_PS1_SHOWUPSTREAM=auto
-
-      # .zsh_local読み込み
-      [ -f $HOME/.zshrc_local ] && source $HOME/.zshrc_local
-
-      # fzf（後述の programs.fzf.enable を使うなら不要）
-      [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-    ''
-    ];
   };
 
   programs.tmux = {
