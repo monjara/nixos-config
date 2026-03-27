@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, config, ... }:
 {
   home.stateVersion = "26.05";
 
@@ -6,7 +6,6 @@
     awscli2
     dbeaver-bin
     eza
-    firefox
     firefox-devedition
     fish-lsp
     fzf
@@ -25,6 +24,7 @@
     slack
     tig
     tmux
+    tombi
     tree-sitter
     vscode
     vscode-langservers-extracted
@@ -76,6 +76,7 @@
       gs = "git status";
       vf = "nvim $(fzf)";
       ls = "eza";
+      vit = "nvim $(nikki)";
 
       work = "cd ~/Develop/work";
       dotfiles = "cd ~/dotfiles";
@@ -88,6 +89,7 @@
     };
 
     interactiveShellInit = ''
+      fish_add_path $HOME/Develop/bin
       function fish_right_prompt
         if set -q IN_NIX_SHELL
           set_color brmagenta
@@ -170,6 +172,7 @@
       dotfiles = "cd ~/dotfiles";
       nixos-config = "cd ~/nixos-config";
       todo = "nvim ~/Documents/todo.md";
+      memo = "nvim ~/Documents/memo.txt";
 
       # milyte
       milyte = "cd ~/Develop/work/milyte/";
@@ -304,6 +307,10 @@
   };
 
   xdg.enable = true;
+
+  home.sessionPath = [
+    "${config.home.homeDirectory}/Develop/bin"
+  ];
 
   programs.home-manager.enable = true;
 }
