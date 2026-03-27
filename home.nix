@@ -61,8 +61,8 @@
     enable = true;
 
     shellAliases = {
-      nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
-      nix-test = "sudo nixos-rebuild test   --flake /etc/nixos#nixos";
+      nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#p14s";
+      nix-test = "sudo nixos-rebuild test   --flake /etc/nixos#p14s";
       nix-clean = "nix-store --gc";
       # _nis = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
       # _nit = "sudo nixos-rebuild test   --flake /etc/nixos#nixos";
@@ -152,8 +152,8 @@
     };
 
     shellAliases = {
-      nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
-      nix-test = "sudo nixos-rebuild test   --flake /etc/nixos#nixos";
+      nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#p14s";
+      nix-test = "sudo nixos-rebuild test   --flake /etc/nixos#p14s";
       nix-clean = "nix-store --gc";
       # _nis = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
       # _nit = "sudo nixos-rebuild test   --flake /etc/nixos#nixos";

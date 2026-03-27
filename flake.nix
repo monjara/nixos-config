@@ -15,19 +15,23 @@
     system = "x86_64-linux"; # ARMなら aarch64-linux
   in
   {
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-      inherit system;
-      modules = [
-        ./configuration.nix
+    nixosConfigurations = {
 
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
+      p14s = nixpkgs.lib.nixosSystem {
+        inherit system;
+        modules = [
+          ./hosts/p14s/configuration.nix
 
-          home-manager.users.ya = import ./home.nix;
-        }
-      ];
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+
+            home-manager.users.ya = import ./home.nix;
+          }
+        ];
+      };
     };
+
   };
 }
