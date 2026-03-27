@@ -8,17 +8,19 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    darwin = {
+      url = "github:nix-darwin/nix-darwin/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, ... }:
-  let
-    system = "x86_64-linux"; # ARMなら aarch64-linux
-  in
+  outputs = { nixpkgs, home-manager, darwin, ... }:
   {
     nixosConfigurations = {
 
       p14s = nixpkgs.lib.nixosSystem {
-        inherit system;
+        system = "x86_64-linux";
         modules = [
           ./hosts/p14s/configuration.nix
 
@@ -27,7 +29,22 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
 
-            home-manager.users.ya = import ./home.nix;
+            home-manager.users.ya = import ./home/nixos.nix;
+          }
+        ];
+      };
+    };
+
+    darwinConfigurations = {
+      macbook = darwin.lib.darwinSystem {
+        system = "aarch64-darwin"; # Intel Mac なら x86_64-darwin
+        modules = [
+          ./hosts/macbook/configuration.nix
+          home-manager.darwinModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.ya = import ./home/darwin.nix;
           }
         ];
       };
