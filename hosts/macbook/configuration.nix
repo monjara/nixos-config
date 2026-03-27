@@ -5,7 +5,6 @@
 
   networking.hostName = "macbook";
 
-  # 例
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   users.users.ya = {
