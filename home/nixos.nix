@@ -2,6 +2,7 @@
 {
   imports = [
     ./common.nix
+    ./gui.nix
   ];
 
   home.packages = with pkgs; [

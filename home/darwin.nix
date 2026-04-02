@@ -2,6 +2,7 @@
 {
   imports = [
     ./common.nix
+    ./gui.nix
   ];
 
   programs.fish = {

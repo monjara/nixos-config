@@ -10,7 +10,6 @@
     fzf
     gh
     git
-    google-chrome
     lua-language-server
     lua5_1
     luarocks
@@ -18,12 +17,10 @@
     pkg-config
     python3
     ripgrep
-    slack
     tig
     tmux
     tombi
     tree-sitter
-    vscode
     vscode-langservers-extracted
   ];
 

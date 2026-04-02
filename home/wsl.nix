@@ -1,10 +1,8 @@
-{ pkgs, ... }:
+{ ... }:
 {
   imports = [
     ./common.nix
   ];
-
-  home.packages = with pkgs; [ ];
 
   programs.fish = {
     enable = true;
