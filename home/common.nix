@@ -62,6 +62,7 @@
       gl = "git log";
       gs = "git status";
       vf = "nvim $(fzf)";
+      vif = "nvim $(fzf)";
       ls = "eza";
       vit = "nvim $(nikki)";
 
