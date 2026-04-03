@@ -4,7 +4,6 @@
 
   home.packages = with pkgs; [
     awscli2
-    dbeaver-bin
     eza
     fzf
     gh
@@ -70,10 +69,6 @@
       dotfiles = "cd ~/dotfiles";
       nixos-config = "cd ~/nixos-config";
       todo = "nvim ~/Documents/todo.md";
-
-      # milyte
-      milyte = "cd ~/Develop/work/milyte/";
-      juspar = "cd ~/Develop/work/milyte/juspar/";
     };
 
     interactiveShellInit = ''
@@ -131,15 +126,15 @@
   programs.tmux = {
     enable = true;
     shell = "${pkgs.fish}/bin/fish";
+    mouse = true;
+    keyMode = "vi";
+    escapeTime = 10;
+    focusEvents = true;
 
     extraConfig = ''
-      set -g mouse on
-      set -g mode-keys vi
-      set -sg escape-time 10
-
       set -g default-terminal "screen-256color"
+      set -g status-position "top"
       set -sa terminal-overrides ",*:Tc"
-      set -g focus-events on
 
       bind-key -T copy-mode-vi v send-keys -X begin-selection
       bind-key -T copy-mode-vi y send -X copy-pipe-and-cancel \
