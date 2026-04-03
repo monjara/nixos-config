@@ -9,6 +9,8 @@
     gh
     git
     nixd
+    nixfmt
+    nixfmt-tree
     pkg-config
     ripgrep
     tig
@@ -153,8 +155,8 @@
         startup_mode = "Windowed";
         dynamic_title = true;
         padding = {
-            x = 0;
-            y = 0;
+          x = 0;
+          y = 0;
         };
       };
 
@@ -164,11 +166,19 @@
 
       font = {
         size = 14.0;
-        normal = { family = "JetBrainsMono Nerd Font"; style = "Regular"; };
-        bold   = { family = "JetBrainsMono Nerd Font"; style = "Bold"; };
-        italic = { family = "JetBrainsMono Nerd Font"; style = "Italic"; };
+        normal = {
+          family = "JetBrainsMono Nerd Font";
+          style = "Regular";
+        };
+        bold = {
+          family = "JetBrainsMono Nerd Font";
+          style = "Bold";
+        };
+        italic = {
+          family = "JetBrainsMono Nerd Font";
+          style = "Italic";
+        };
       };
-
 
     };
   };
@@ -188,4 +198,3 @@
 
   programs.home-manager.enable = true;
 }
-

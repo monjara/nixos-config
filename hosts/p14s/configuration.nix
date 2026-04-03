@@ -5,12 +5,15 @@
 { pkgs, lib, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -57,7 +60,6 @@
     # fontconfig を有効化（GUI/CLI問わずフォント解決に必要）
     fontconfig.enable = true;
 
-
     # 追加で入れるフォント
     packages = with pkgs; [
       noto-fonts
@@ -72,10 +74,21 @@
 
     # フォントのデフォルト割り当て（任意だけど効果大）
     fontconfig.defaultFonts = {
-      sansSerif = [ "Noto Sans CJK JP" "Source Han Sans JP" "IPAGothic" ];
-      serif     = [ "Noto Serif CJK JP" "Source Han Serif JP" "IPAMincho" ];
-      monospace = [ "Noto Sans Mono CJK JP" "Noto Sans CJK JP" ];
-      emoji     = [ "Noto Color Emoji" ];
+      sansSerif = [
+        "Noto Sans CJK JP"
+        "Source Han Sans JP"
+        "IPAGothic"
+      ];
+      serif = [
+        "Noto Serif CJK JP"
+        "Source Han Serif JP"
+        "IPAMincho"
+      ];
+      monospace = [
+        "Noto Sans Mono CJK JP"
+        "Noto Sans CJK JP"
+      ];
+      emoji = [ "Noto Color Emoji" ];
     };
   };
 
@@ -131,11 +144,10 @@
     shell = pkgs.fish;
   };
 
-
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     git
     wget
     curl
@@ -216,7 +228,11 @@
     };
   };
 
-  nixpkgs.config.allowUnfreePredicate = pkg:
-    builtins.elem (lib.getName pkg) [ "slack" "google-chrome" "vscode" ];
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "slack"
+      "google-chrome"
+      "vscode"
+    ];
 }
-
