@@ -6,22 +6,14 @@
     awscli2
     dbeaver-bin
     eza
-    fish-lsp
     fzf
     gh
     git
-    lua-language-server
-    lua5_1
-    luarocks
     nixd
     pkg-config
-    python3
     ripgrep
     tig
     tmux
-    tombi
-    tree-sitter
-    vscode-langservers-extracted
   ];
 
   programs.git = {
@@ -42,10 +34,18 @@
     vimAlias = true;
     viAlias = true;
     plugins = [
-      pkgs.vimPlugins.nvim-treesitter
+      pkgs.vimPlugins.nvim-treesitter.withAllGrammars
     ];
     extraPackages = with pkgs; [
+      fish-lsp
+      lua-language-server
+      lua5_1
+      luarocks
       nodejs_22
+      python3
+      tombi
+      tree-sitter
+      vscode-langservers-extracted
     ];
   };
 
