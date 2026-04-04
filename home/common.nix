@@ -1,20 +1,19 @@
 { pkgs, config, ... }:
 {
   home.stateVersion = "26.05";
-
+  programs.bash.enable = true;
   home.packages = with pkgs; [
     awscli2
+    curl
     eza
     fzf
     gh
-    git
     nixd
     nixfmt
     nixfmt-tree
     pkg-config
-    ripgrep
     tig
-    tmux
+    wget
   ];
 
   programs.git = {
@@ -35,13 +34,14 @@
     vimAlias = true;
     viAlias = true;
     plugins = [
-      pkgs.vimPlugins.nvim-treesitter.withAllGrammars
+      pkgs.vimPlugins.nvim-treesitter
     ];
     extraPackages = with pkgs; [
       fish-lsp
       lua-language-server
       lua5_1
       luarocks
+      marksman
       nodejs_22
       python3
       tombi
@@ -75,6 +75,8 @@
 
     interactiveShellInit = ''
       fish_add_path $HOME/Develop/bin
+      set -Ux RIPGREP_CONFIG_PATH $HOME/.config/ripgrep/ripgreprc
+
       function fish_right_prompt
         if set -q IN_NIX_SHELL
           set_color brmagenta
@@ -119,6 +121,11 @@
           set_color yellow
           echo -n (__fish_git_prompt " (%s)")
 
+          if set -q NVIM
+            set_color magenta
+            echo -n " [NVIM]"
+          end
+
           set_color normal
           echo -n " ~> "
       end
@@ -148,6 +155,8 @@
 
   programs.alacritty = {
     enable = true;
+
+    theme = "tokyo_night";
 
     settings = {
       window = {
@@ -190,11 +199,24 @@
     };
   };
 
+  programs.ripgrep = {
+    enable = true;
+    arguments = [
+      "--hidden"
+      "--glob=!.git"
+    ];
+  };
+
   xdg.enable = true;
 
   home.sessionPath = [
     "${config.home.homeDirectory}/Develop/bin"
   ];
+
+  # 間違っている？
+  # home.sessionVariables = {
+  #   RIPGREP_CONFIG_PATH = "${config.home.homeDirectory}/.config/ripgrep/ripgreprc";
+  # };
 
   programs.home-manager.enable = true;
 }
