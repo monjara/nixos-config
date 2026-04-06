@@ -5,7 +5,7 @@
 # NixOS-WSL specific options are documented on the NixOS-WSL repository:
 # https://github.com/nix-community/NixOS-WSL
 
-{ ... }:
+{ pkgs, ... }:
 
 {
   nix.settings.experimental-features = [
@@ -18,8 +18,20 @@
     # <nixos-wsl/modules>
   ];
 
+  virtualisation.docker = {
+    enable = true;
+  };
+
   wsl.enable = true;
   wsl.defaultUser = "nixos";
+  programs.fish.enable = true;
+  users.users.nixos = {
+    shell = pkgs.fish;
+    extraGroups = [
+      "sudo"
+      "docker"
+    ];
+  };
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
