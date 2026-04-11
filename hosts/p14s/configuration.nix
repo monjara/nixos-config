@@ -228,6 +228,26 @@
     };
   };
 
+  services.libinput = {
+    enable = true;
+
+    mouse = {
+      accelProfile = "flat";
+      accelSpeed = "1.0";
+    };
+  };
+
+  services.udev = {
+    enable = true;
+    extraRules = ''
+      ACTION=="add|change", SUBSYSTEM=="input", \
+      ATTRS{name}=="Lenovo TrackPoint Keyboard II", \
+      ENV{LIBINPUT_ATTR_POINTER_ACCEL}="1.0"
+      ENV{LIBINPUT_ATTR_ACCEL_PROFILE}="flat"
+      ENV{LIBINPUT_ATTR_POINTER_SENSITIVITY}="1.0"
+    '';
+  };
+
   nixpkgs.config.allowUnfreePredicate =
     pkg:
     builtins.elem (lib.getName pkg) [
