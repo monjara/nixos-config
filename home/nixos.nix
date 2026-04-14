@@ -19,7 +19,8 @@
     shellAliases = {
       nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos#p14s";
       nix-test = "sudo nixos-rebuild test --flake /etc/nixos#p14s";
-      nix-clean = "nix-store --gc";
+      nix-clean = "nix-store --gc && sudo nix-collect-garbage -d";
+      nix-list = "nix-rebuild --list-generations";
     };
   };
 }
