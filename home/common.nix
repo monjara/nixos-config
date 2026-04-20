@@ -4,11 +4,11 @@
   programs.bash.enable = true;
   home.packages = with pkgs; [
     awscli2
+    codex
     curl
     eza
     fzf
     gh
-    jujutsu
     nixd
     nixfmt
     nixfmt-tree
@@ -26,6 +26,16 @@
       };
       init.defaultBranch = "main";
       core.editor = "nvim";
+    };
+  };
+
+  programs.jujutsu = {
+    enable = true;
+    settings = {
+      user = {
+        name = "monjara";
+        email = "yaginumtt@gmail.com";
+      };
     };
   };
 
@@ -73,9 +83,11 @@
       dotfiles = "cd ~/dotfiles";
       nixos-config = "cd ~/nixos-config";
       todo = "nvim ~/Documents/todo.md";
+      goss = "cd ~/Develop/oss";
     };
 
     interactiveShellInit = ''
+      set -U fish_greeting ""
       fish_add_path $HOME/Develop/bin
       set -Ux RIPGREP_CONFIG_PATH $HOME/.config/ripgrep/ripgreprc
 
