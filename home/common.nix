@@ -15,6 +15,7 @@
     pkg-config
     tig
     wget
+    zed-editor
   ];
 
   programs.git = {
@@ -44,9 +45,8 @@
     defaultEditor = true;
     vimAlias = true;
     viAlias = true;
-    plugins = [
-      pkgs.vimPlugins.nvim-treesitter
-    ];
+    sideloadInitLua = true;
+
     extraPackages = with pkgs; [
       fish-lsp
       lua-language-server
