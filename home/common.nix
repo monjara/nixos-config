@@ -4,8 +4,10 @@
   programs.bash.enable = true;
   home.packages = with pkgs; [
     awscli2
+    bind
     codex
     curl
+    distrobox
     eza
     fzf
     gh

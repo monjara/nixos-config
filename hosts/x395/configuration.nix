@@ -18,8 +18,15 @@
     # <nixos-wsl/modules>
   ];
 
-  virtualisation.docker = {
-    enable = true;
+  virtualisation = {
+    podman = {
+      enable = true;
+      dockerCompat = true;
+    };
+
+    docker = {
+      enable = true;
+    };
   };
 
   wsl.enable = true;
