@@ -56,6 +56,9 @@
       fcitx5-gtk
     ];
   };
+  environment.sessionVariables.GTK_IM_MODULE = "fcitx";
+  environment.sessionVariables.QT_IM_MODULE = "fcitx";
+  environment.sessionVariables.XMODIFIERS = "@im=fcitx";
 
   fonts = {
     # fontconfig を有効化（GUI/CLI問わずフォント解決に必要）
