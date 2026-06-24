@@ -262,5 +262,7 @@
       "slack"
       "google-chrome"
       "vscode"
+      "claude-code"
+      "discord"
     ];
 }

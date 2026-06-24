@@ -5,8 +5,10 @@
   home.packages = with pkgs; [
     awscli2
     bind
+    claude-code
     codex
     curl
+    discord
     distrobox
     eza
     fzf

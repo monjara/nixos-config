@@ -9,11 +9,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    darwin = {
-      url = "github:nix-darwin/nix-darwin/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL/main";
     };
@@ -23,7 +18,6 @@
     {
       nixpkgs,
       home-manager,
-      darwin,
       nixos-wsl,
       ...
     }:
@@ -57,21 +51,6 @@
               home-manager.useUserPackages = true;
 
               home-manager.users.nixos = import ./home/wsl.nix;
-            }
-          ];
-        };
-      };
-
-      darwinConfigurations = {
-        macbook = darwin.lib.darwinSystem {
-          system = "aarch64-darwin";
-          modules = [
-            ./hosts/macbook/configuration.nix
-            home-manager.darwinModules.home-manager
-            {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.users.ya = import ./home/darwin.nix;
             }
           ];
         };
