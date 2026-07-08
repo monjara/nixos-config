@@ -82,7 +82,7 @@
       vif = "nvim $(fzf)";
       ls = "eza";
       vit = "nvim $(nikki)";
-      jujutsu = "jj";
+      jk = "jj";
 
       work = "cd ~/Develop/work";
       dotfiles = "cd ~/dotfiles";
