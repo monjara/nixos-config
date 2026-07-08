@@ -13,6 +13,7 @@
     eza
     fzf
     gh
+    jujutsu
     nixd
     nixfmt
     nixfmt-tree
