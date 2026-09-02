@@ -14,6 +14,7 @@
     fzf
     gh
     jujutsu
+    just
     nixd
     nixfmt
     nixfmt-tree

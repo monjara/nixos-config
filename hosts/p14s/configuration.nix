@@ -264,5 +264,6 @@
       "vscode"
       "claude-code"
       "discord"
+      "discord-unwrapped"
     ];
 }
