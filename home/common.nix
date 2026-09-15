@@ -29,7 +29,7 @@
     settings = {
       user = {
         name = "monjara";
-        email = "yaginumtt@gmail.com";
+        email = "yaginummm@gmail.com";
       };
       init.defaultBranch = "main";
       core.editor = "nvim";
@@ -41,7 +41,7 @@
     settings = {
       user = {
         name = "monjara";
-        email = "yaginumtt@gmail.com";
+        email = "yaginummm@gmail.com";
       };
     };
   };
@@ -159,6 +159,14 @@
     keyMode = "vi";
     escapeTime = 10;
     focusEvents = true;
+    plugins = with pkgs.tmuxPlugins; [
+      {
+        plugin = catppuccin;
+        extraConfig = ''
+          set -g @catppuccin_flavor "mocha"
+        '';
+      }
+    ];
 
     extraConfig = ''
       set -g default-terminal "screen-256color"
@@ -176,7 +184,7 @@
   programs.alacritty = {
     enable = true;
 
-    theme = "tokyo_night";
+    theme = "catppuccin_mocha";
 
     settings = {
       window = {
