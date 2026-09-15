@@ -9,7 +9,6 @@
     codex
     curl
     discord
-    distrobox
     eza
     fzf
     gh
@@ -21,6 +20,7 @@
     pkg-config
     tig
     wget
+    yazi
     zed-editor
   ];
 
@@ -61,6 +61,7 @@
       marksman
       nodejs_22
       python3
+      tailwindcss-language-server
       tombi
       tree-sitter
       vscode-langservers-extracted
@@ -187,6 +188,12 @@
     theme = "catppuccin_mocha";
 
     settings = {
+      terminal = {
+        shell = {
+          program = "${pkgs.fish}/bin/fish";
+        };
+      };
+
       window = {
         decorations = "Full";
         startup_mode = "Windowed";
