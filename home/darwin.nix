@@ -20,7 +20,7 @@
 
       work = "cd ~/Develop/work";
       dotfiles = "cd ~/Develop/dotfiles";
-      nixos-config = "cd ~/Develop/nixos-config";
+      nixos-config = "cd ~/Develop/work/nixos-config";
       memo = "nvim ~/Documents/memo.md";
     };
   };
