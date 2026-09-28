@@ -54,7 +54,10 @@
     sideloadInitLua = true;
 
     extraPackages = with pkgs; [
+      css-variables-language-server
+      dprint
       fish-lsp
+      just-lsp
       lua-language-server
       lua5_1
       luarocks
@@ -84,13 +87,6 @@
       vif = "nvim $(fzf)";
       ls = "eza";
       vit = "nvim $(nikki)";
-      jk = "jj";
-
-      work = "cd ~/Develop/work";
-      dotfiles = "cd ~/dotfiles";
-      nixos-config = "cd ~/nixos-config";
-      todo = "nvim ~/Documents/todo.md";
-      goss = "cd ~/Develop/oss";
     };
 
     interactiveShellInit = ''

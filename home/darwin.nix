@@ -8,10 +8,20 @@
     ./gui.nix
   ];
 
+  home.packages = with pkgs; [
+    keycastr
+  ];
+
   programs.fish = {
     enable = true;
 
     shellAliases = {
+      winfo = "nvim ~/Develop/weel/info.txt";
+
+      work = "cd ~/Develop/work";
+      dotfiles = "cd ~/Develop/dotfiles";
+      nixos-config = "cd ~/Develop/nixos-config";
+      memo = "nvim ~/Documents/memo.md";
     };
   };
 }
