@@ -75,9 +75,6 @@
     enable = true;
 
     shellAliases = {
-      flake-update = "nix flake update";
-      nix-template = "nix flake show templates";
-
       ga = "git add";
       gc = "git commit";
       gp = "git push -u";
