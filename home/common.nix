@@ -54,20 +54,26 @@
     sideloadInitLua = true;
 
     extraPackages = with pkgs; [
+      lua5_1
+      luarocks
+      nodejs_22
+      python3
+      tree-sitter
+
+      clojure-lsp
       css-variables-language-server
+      docker-compose-language-service
+      docker-language-server
       dprint
       fish-lsp
       just-lsp
       lua-language-server
-      lua5_1
-      luarocks
       marksman
-      nodejs_22
-      python3
+      rust-analyzer
       tailwindcss-language-server
       tombi
-      tree-sitter
       vscode-langservers-extracted
+      vtsls
     ];
   };
 
