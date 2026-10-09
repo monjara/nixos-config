@@ -90,6 +90,7 @@
       vif = "nvim $(fzf)";
       ls = "eza";
       vit = "nvim $(nikki)";
+      tig = "nvim -c Neogit";
     };
 
     interactiveShellInit = ''
