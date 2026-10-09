@@ -2,6 +2,7 @@
 {
   home.stateVersion = "26.05";
   programs.bash.enable = true;
+
   home.packages = with pkgs; [
     awscli2
     bind
@@ -18,7 +19,6 @@
     nixfmt
     nixfmt-tree
     pkg-config
-    tig
     wget
     yazi
     zed-editor

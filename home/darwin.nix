@@ -22,6 +22,7 @@
       dotfiles = "cd ~/Develop/dotfiles";
       nixos-config = "cd ~/Develop/work/nixos-config";
       memo = "nvim ~/Documents/memo.md";
+      todo = "nvim ~/Documents/todo.md";
     };
   };
 }
