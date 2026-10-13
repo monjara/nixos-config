@@ -22,6 +22,10 @@
     wget
     yazi
     zed-editor
+    thunderbird
+
+    pass
+    gnupg
   ];
 
   programs.git = {
