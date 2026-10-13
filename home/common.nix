@@ -95,12 +95,14 @@
       ls = "eza";
       vit = "nvim $(nikki)";
       tig = "nvim -c Neogit";
+      finder = "yazi";
     };
 
     interactiveShellInit = ''
       set -U fish_greeting ""
       fish_add_path $HOME/Develop/bin
       set -Ux RIPGREP_CONFIG_PATH $HOME/.config/ripgrep/ripgreprc
+      set -Ux PASSWORD_STORE_DIR $HOME/.local/share/ppp-dev-ss
 
       function fish_right_prompt
         if set -q IN_NIX_SHELL
