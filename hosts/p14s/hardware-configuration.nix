@@ -24,6 +24,10 @@
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
+  boot.kernelParams = [
+    "psmouse.synaptics_intertouch=0"
+  ];
+
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/df897206-2178-4a0c-acd0-ea7f0befdefc";
     fsType = "ext4";

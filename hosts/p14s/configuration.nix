@@ -224,6 +224,9 @@
         "org/gnome/desktop/interface" = {
           gtk-enable-primary-paste = false;
         };
+        "org/gnome/desktop/peripherals/touchpad" = {
+          send-events = "disabled";
+        };
       };
     }
   ];
