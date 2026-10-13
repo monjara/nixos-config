@@ -101,18 +101,17 @@
   };
 
   # Enable the X11 windowing system.
-  services.xserver.enable = true;
+  services.xserver = {
+    enable = true;
+    xkb = {
+      layout = "jp";
+      variant = "";
+    };
+  };
 
   # Enable the GNOME Desktop Environment.
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
-
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "jp";
-    variant = "";
-    options = "ctrl:nocaps";
-  };
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -224,6 +223,10 @@
         "org/gnome/desktop/interface" = {
           gtk-enable-primary-paste = false;
         };
+        "org/gnome/desktop/peripherals/mouse" = {
+          accel-profile = "flat";
+          speed = 1.0;
+        };
         "org/gnome/desktop/peripherals/touchpad" = {
           send-events = "disabled";
         };
@@ -237,26 +240,6 @@
       enable = true;
       setSocketVariable = true;
     };
-  };
-
-  services.libinput = {
-    enable = true;
-
-    mouse = {
-      accelProfile = "flat";
-      accelSpeed = "1.0";
-    };
-  };
-
-  services.udev = {
-    enable = true;
-    extraRules = ''
-      ACTION=="add|change", SUBSYSTEM=="input", \
-      ATTRS{name}=="Lenovo TrackPoint Keyboard II", \
-      ENV{LIBINPUT_ATTR_POINTER_ACCEL}="1.0"
-      ENV{LIBINPUT_ATTR_ACCEL_PROFILE}="flat"
-      ENV{LIBINPUT_ATTR_POINTER_SENSITIVITY}="1.0"
-    '';
   };
 
   nixpkgs.config.allowUnfreePredicate =
