@@ -10,6 +10,7 @@
     codex
     curl
     discord
+    drawio
     eza
     fzf
     gh
