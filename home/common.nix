@@ -103,7 +103,7 @@
       set -U fish_greeting ""
       fish_add_path $HOME/Develop/bin
       set -Ux RIPGREP_CONFIG_PATH $HOME/.config/ripgrep/ripgreprc
-      set -Ux PASSWORD_STORE_DIR $HOME/.local/share/ppp-dev-ss
+      set -Ux PASSWORD_STORE_DIR $HOME/.local/share/ppp-dev-sss
 
       function fish_right_prompt
         if set -q IN_NIX_SHELL
