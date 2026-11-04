@@ -242,6 +242,14 @@
             "terminate:ctrl_alt_bksp"
           ];
         };
+        "org/gnome/desktop/wm/keybindings" = {
+          move-to-monitor-left = [
+            "<Alt><Shift>Left"
+          ];
+          move-to-monitor-right = [
+            "<Alt><Shift>Right"
+          ];
+        };
       };
     }
   ];
