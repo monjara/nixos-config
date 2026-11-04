@@ -5,5 +5,6 @@
     google-chrome
     slack
     vscode
+    discord
   ];
 }

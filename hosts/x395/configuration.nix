@@ -5,7 +5,7 @@
 # NixOS-WSL specific options are documented on the NixOS-WSL repository:
 # https://github.com/nix-community/NixOS-WSL
 
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   nix.settings.experimental-features = [
@@ -20,8 +20,8 @@
 
   virtualisation = {
     podman = {
-      enable = true;
-      dockerCompat = true;
+      enable = false;
+      dockerCompat = false;
     };
 
     docker = {
@@ -39,6 +39,12 @@
       "docker"
     ];
   };
+
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "claude-code"
+    ];
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

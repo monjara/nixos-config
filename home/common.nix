@@ -9,7 +9,6 @@
     claude-code
     codex
     curl
-    discord
     drawio
     eza
     fzf

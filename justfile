@@ -21,3 +21,9 @@ test-darwin:
 
 list-darwin:
     sudo darwin-rebuild --list-generations
+
+switch-x395:
+    sudo nixos-rebuild switch --flake .#x395
+
+test-x395:
+    sudo nixos-rebuild test --flake .#x395
