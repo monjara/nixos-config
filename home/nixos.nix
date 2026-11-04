@@ -11,6 +11,7 @@
     gnumake
     wl-clipboard
     xclip
+    libinput
   ];
 
   programs.fish = {

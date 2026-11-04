@@ -101,12 +101,17 @@
   };
 
   # Enable the X11 windowing system.
-  services.xserver = {
-    enable = true;
-    xkb = {
-      layout = "jp";
-      variant = "";
-    };
+  services.xserver.enable = true;
+  #   enable = true;
+  #   xkb = {
+  #     layout = "jp";
+  #     variant = "";
+  #   };
+  # };
+  services.xserver.xkb = {
+    layout = "jp";
+    variant = "";
+    options = "ctrl:nocaps,terminate:ctrl_alt_bksp";
   };
 
   # Enable the GNOME Desktop Environment.
@@ -133,7 +138,7 @@
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
-  # services.xserver.libinput.enable = true;
+  services.libinput.enable = true;
 
   programs.fish.enable = true;
 
@@ -180,19 +185,20 @@
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 
-  services.keyd = {
-    enable = true;
-    keyboards.default = {
-      ids = [ "*" ];
-      settings = {
-        main = {
-          # ↓ libinputで見えたキー名に合わせてどちらか使う
-          # eisu = "leftcontrol";
-          capslock = "leftcontrol";
-        };
-      };
-    };
-  };
+  # services.keyd = false;
+  # services.keyd = {
+  #   enable = true;
+  #   keyboards.default = {
+  #     ids = [ "*" ];
+  #     settings = {
+  #       main = {
+  #         # ↓ libinputで見えたキー名に合わせてどちらか使う
+  #         # eisu = "leftcontrol";
+  #         capslock = "leftcontrol";
+  #       };
+  #     };
+  #   };
+  # };
 
   console.useXkbConfig = true;
 
@@ -230,9 +236,20 @@
         "org/gnome/desktop/peripherals/touchpad" = {
           send-events = "disabled";
         };
+        "org/gnome/desktop/input-sources" = {
+          xkb-options = [
+            "ctrl:nocaps"
+            "terminate:ctrl_alt_bksp"
+          ];
+        };
       };
     }
   ];
+
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryPackage = pkgs.pinentry-curses;
+  };
 
   virtualisation.docker = {
     enable = true;
