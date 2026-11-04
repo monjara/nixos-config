@@ -16,6 +16,7 @@
   imports = [
     # include NixOS-WSL modules
     # <nixos-wsl/modules>
+    ../modules/fonts.nix
   ];
 
   virtualisation = {
