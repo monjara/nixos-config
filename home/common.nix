@@ -4,23 +4,23 @@
   programs.bash.enable = true;
 
   # 0.167.0のみ
-  programs.codex = {
-    enable = true;
-
-    package = pkgs.codex.overrideAttrs (old: {
-      buildInputs = (old.buildInputs or [ ]) ++ [
-        pkgs.aws-lc
-        pkgs.oniguruma
-        pkgs.sqlite
-        pkgs.zstd
-      ];
-    });
-  };
+  # programs.codex = {
+  #   enable = true;
+  #
+  #   package = pkgs.codex.overrideAttrs (old: {
+  #     buildInputs = (old.buildInputs or [ ]) ++ [
+  #       pkgs.aws-lc
+  #       pkgs.oniguruma
+  #       pkgs.sqlite
+  #       pkgs.zstd
+  #     ];
+  #   });
+  # };
 
   home.packages = with pkgs; [
     bind
     claude-code
-    # codex
+    codex
     curl
     drawio
     eza
