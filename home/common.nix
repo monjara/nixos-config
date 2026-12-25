@@ -22,7 +22,7 @@
     claude-code
     codex
     curl
-    drawio
+    # drawio
     eza
     fzf
     gh
